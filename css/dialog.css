@@ -1,0 +1,33 @@
+/* css/dialog.css: Dialog: Missions-Briefing.
+   Aus v2.css aufgeteilt (Paket F1). Ladereihenfolge siehe index-v2.html. */
+/* ---------- briefing dialog ---------- */
+.brief {
+  margin: auto; width: min(800px, calc(100% - 2 * var(--sp-12))); max-height: calc(100vh - 2 * var(--sp-20));
+  border: 0; border-radius: var(--radius); background: var(--bg-2); color: var(--ink); overflow: auto;
+  box-shadow: var(--shadow-4);
+}
+.brief::backdrop { background: rgba(8, 8, 18, .78); backdrop-filter: blur(6px); }
+.brief[open] { animation: briefIn .45s var(--ease); }
+@keyframes briefIn { from { opacity: 0; transform: translateY(24px) scale(.98); } }
+.brief__art { position: relative; aspect-ratio: 16 / 9; width: 100%; max-height: 48vh; background: var(--bg); overflow: hidden; }
+.brief__art > img, .brief__art > svg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.brief__art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 45%, var(--bg-2)); pointer-events: none; }
+/* bleibt beim Scrollen oben rechts stehen; der negative Rand nimmt ihm die Höhe im Textfluss */
+.brief__x { --x: 38px; display: block; position: sticky; top: var(--sp-12); margin: var(--sp-12) var(--sp-12) calc(-1 * (var(--x) + var(--sp-12))) auto; z-index: 3; width: var(--x); height: var(--x); border-radius: 50%; background: rgba(12, 13, 27, .82); font-size: var(--fs-xl); line-height: 1; color: var(--white); }
+.brief__body { padding: 0 var(--sp-32) var(--sp-32); margin-top: calc(-1 * var(--sp-24)); position: relative; }
+.brief h3 { font-family: var(--display); font-weight: 800; text-transform: uppercase; color: var(--cream); font-size: var(--fs-5xl); line-height: .92; }
+.brief__sub { color: var(--pink); font-family: var(--display); font-weight: 700; text-transform: uppercase; letter-spacing: .03em; font-size: var(--fs-sub); margin: var(--sp-6) 0 var(--sp-16); }
+.brief__list { list-style: none; display: grid; gap: var(--sp-10); margin-bottom: var(--sp-20); }
+.brief__list li { position: relative; padding-left: var(--sp-20); font-size: var(--fs-md); line-height: 1.5; }
+.brief__list li::before { content: ""; position: absolute; left: 0; top: .5em; width: 9px; height: 9px; background: var(--sunset); transform: rotate(45deg); }
+@media (pointer: coarse) {
+  .brief__x { --x: var(--touch); }
+}
+/* <= 560 px: dialogs use the full width (UA max-width cost 14 px), body padding 32 -> 16 px
+   title 46 -> 34 px with a break fallback ("Projektmanagement" in de overflowed the dialog). */
+@media (max-width: 560px) {
+  .brief { max-width: none; }
+  .brief__body { padding: 0 var(--sp-16) var(--sp-24); }
+  .brief h3 { font-size: var(--fs-3xl); overflow-wrap: anywhere; }
+}
+.brief h3 { line-height: 1.05; }

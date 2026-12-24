@@ -1,0 +1,75 @@
+/* css/offduty.css: Freizeit: Reise-Banner, Kontinente, Weltkarte, Nebenquest-Fotos (B6 Reise-Teil).
+   Aus v2.css aufgeteilt (Paket F1). Ladereihenfolge siehe index-v2.html. */
+/* ---------- travels ---------- */
+.travel__stats { display: flex; gap: var(--sp-32); margin: var(--sp-14) 0 var(--sp-20); }
+.travel__stats b { display: block; font-family: var(--display); font-weight: 800; font-size: var(--fs-stat); line-height: .86; color: var(--cream); }
+.travel__stats span { font-size: var(--fs-2xs); font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .12em; }
+.continents { display: grid; grid-template-columns: repeat(3, 1fr); align-items: start; gap: var(--sp-16); margin-top: var(--sp-16); }
+.cont { border-radius: var(--radius-lg); padding: var(--sp-10) var(--sp-20); background: rgba(255, 255, 255, .035); border: 1px solid rgba(255, 255, 255, .06); }
+.cont h4 { font-family: var(--display); font-weight: 800; text-transform: uppercase; color: var(--cream); font-size: var(--fs-xl); flex: 1; display: flex; justify-content: space-between; }
+.cont summary { display: flex; align-items: center; gap: var(--sp-14); min-height: var(--touch); list-style: none; cursor: pointer; }
+.cont summary::-webkit-details-marker { display: none; }
+.cont summary::after { content: ""; border: 6px solid transparent; border-top-color: var(--cream); border-bottom-width: 0; transition: transform .25s var(--ease); }
+.cont[open] summary::after { transform: rotate(180deg); }
+.cont .chips { padding: var(--sp-8) 0 var(--sp-10); }
+.cont h4 em { font-style: normal; color: var(--pink); }
+.cont p { font-size: var(--fs-sm); color: var(--muted); line-height: 1.6; }
+/* Europa ist anfangs offen und hoch: die vier uebrigen Kontinente fuellen zwei Zeilen daneben */
+@media (min-width: 861px) { .continents { grid-template-rows: auto 1fr; } .cont:first-child { grid-row: span 2; } }
+@media (max-width: 860px) {
+  .continents { grid-template-columns: 1fr; }
+}
+/* ---------- weltkarte (C5b): Karte, Legende, Info-Panel, Länder-Chips ----------
+   Meer bg-2, unbesuchte Länder navy-2 mit line-Kontur, besuchte Länder in der Kontinent-Farbe (--c, gesetzt in v2.js).
+   Keine Bewegung. Mobil: die Karte skaliert mit der Breite, die Länder-Chips sind der gut lesbare Weg. */
+.wmap { margin-top: var(--sp-16); padding: var(--sp-28); border-radius: var(--radius); background: rgba(255, 255, 255, .035); border: 1px solid rgba(255, 255, 255, .06); }
+.wmap .stats__head { margin-bottom: var(--sp-16); }
+.wmap .stats__head .wmap__total { font-family: var(--display); font-weight: 700; font-size: var(--fs-sub); letter-spacing: .06em; text-transform: uppercase; color: var(--cream); }
+.wmap__map { padding: var(--sp-12); border-radius: var(--radius-md); background: var(--bg-2); }
+.wmap__map svg { display: block; width: 100%; height: auto; pointer-events: none; }
+.wmap__map path { fill: var(--navy-2); stroke: var(--line); stroke-width: .5; stroke-linejoin: round; }
+.wmap__map circle { fill: var(--c); stroke: var(--bg-2); stroke-width: .8; opacity: 0; }
+.wmap__map .v path, .wmap__map path.v { fill: var(--c); stroke: var(--bg-2); pointer-events: all; cursor: pointer; }
+.wmap__map .v circle { opacity: 1; pointer-events: all; cursor: pointer; }
+.wmap__map .is-on path, .wmap__map path.is-on { stroke: var(--cream); stroke-width: 1.2; }
+.wmap__map .is-on circle { stroke: var(--cream); stroke-width: 1.2; }
+.wmap__map.has-on .v:not(.is-on) > path, .wmap__map.has-on path.v:not(.is-on), .wmap__map.has-on .v:not(.is-on) > circle { opacity: .4; }
+.wmap__foot { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 340px); gap: var(--sp-16) var(--sp-28); align-items: start; margin-top: var(--sp-16); }
+.wmap__legend { list-style: none; display: flex; flex-wrap: wrap; gap: var(--sp-6); }
+.wmap__legend li { display: inline-flex; align-items: center; gap: var(--sp-8); }
+.wmap__legend i { width: var(--sp-10); height: var(--sp-10); border-radius: 50%; background: var(--c); }
+.wmap__legend b { font-weight: 700; color: var(--c); }
+.wmap__panel { min-height: 144px; display: flex; align-items: center; padding: var(--sp-14) var(--sp-16); border-radius: var(--radius-md); background: rgba(255, 255, 255, .035); border: 1px solid rgba(255, 255, 255, .06); }
+.wmap__d { min-width: 0; width: 100%; padding-left: var(--sp-12); border-left: 3px solid var(--c); }
+.wmap__name { font-family: var(--display); font-weight: 700; text-transform: uppercase; color: var(--cream); font-size: var(--fs-2xl); line-height: .95; overflow-wrap: anywhere; }
+.wmap__meta { margin-top: var(--sp-4); font-size: var(--fs-sm); color: var(--ink); }
+.wmap__hint { font-size: var(--fs-md); color: var(--muted); }
+.wmap__note { margin-top: var(--sp-12); font-size: var(--fs-2xs); color: var(--muted); }
+.cont h4 em { color: var(--c, var(--pink)); }
+.tchip { font: inherit; font-size: var(--fs-xs); cursor: pointer; }
+.tchip:hover { border-color: var(--c); }
+.tchip.is-on { background: var(--c); border-color: var(--c); color: var(--bg); }
+.tchip[aria-pressed="true"] { border-color: var(--cream); }
+@media (pointer: coarse) { .tchip { padding: var(--sp-10) var(--sp-14); } }
+@media (max-width: 860px) {
+  .wmap { padding: var(--sp-16); }
+  .wmap__map { padding: var(--sp-6); }
+  .wmap__foot { grid-template-columns: minmax(0, 1fr); }
+  .tchip { min-height: var(--touch); }
+}
+@media (pointer: coarse) {
+  .tchip { min-height: var(--touch); }
+}
+/* Reise-Banner: zusaetzlicher Scrim auf der Textseite (das Nacht-Foto ist laut) */
+.banner__photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(12, 13, 27, 0) 30%, rgba(12, 13, 27, .62) 52%, rgba(12, 13, 27, .86) 100%); }
+@media (max-width: 860px) {
+  .banner--travel:has(.banner__photo) { min-height: 680px; }
+  .banner__photo::after { background: linear-gradient(180deg, rgba(12, 13, 27, 0) 22%, rgba(12, 13, 27, .8) 42%, rgba(12, 13, 27, .9) 100%); }
+}
+.wmap__name { line-height: 1.05; }
+/* Volle Breite: Legende und Info-Panel rechts neben der Karte, sonst wäre die Karte höher als der Bildschirm */
+@media (min-width: 1100px) {
+  .wmap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 300px); column-gap: var(--sp-28); }
+  .wmap .stats__head, .wmap__note { grid-column: 1 / -1; }
+  .wmap__foot { grid-template-columns: minmax(0, 1fr); align-content: start; margin-top: 0; }
+}

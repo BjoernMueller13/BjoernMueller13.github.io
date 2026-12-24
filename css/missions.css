@@ -1,0 +1,121 @@
+/* css/missions.css: Missionen: Banner-Liste, Gewichtung (lead/std/slim), Zeitstrahl (lifeline), Karriere-Edition.
+   Aus v2.css aufgeteilt (Paket F1). Ladereihenfolge siehe index-v2.html. */
+.missions { padding-top: var(--gap); }
+.missions__list { display: grid; gap: var(--sp-16); }
+/* ---------- Gewichtung ueber m.size: lead, std, slim ---------- */
+.banner__win {
+  font-family: var(--display); font-weight: 800; text-transform: uppercase; color: var(--lime);
+  font-size: var(--fs-3xl); line-height: 1; text-wrap: balance; margin-bottom: var(--sp-12);
+}
+.banner--lead .title { font-size: clamp(48px, 6vw, 84px); line-height: 1; }
+.banner--lead .banner__win { font-size: clamp(34px, 4vw, 56px); }
+.banner--slim .title { font-size: var(--fs-3xl); }
+.banner--slim .banner__win { font-size: var(--fs-2xl); }
+/* Moment der Seite: das Ergebnis der Lead-Banner folgt 120 ms nach dem Banner */
+@media (prefers-reduced-motion: no-preference) {
+  .banner--lead .banner__win { transition: opacity .4s var(--ease-out) .12s, transform .4s var(--ease-out) .12s; }
+  .banner--lead.reveal:not(.in) .banner__win { opacity: 0; transform: translateY(12px); }
+}
+@media (min-width: 861px) {
+  .banner--lead { min-height: max(600px, var(--wrap) * .48); }
+  .banner--lead .banner__txt { width: min(680px, 50%); }
+  /* der breitere Textblock braucht den dunklen Verlauf frueher */
+  .banner--lead::before { background: linear-gradient(90deg, rgba(12, 13, 27, 0) 24%, rgba(12, 13, 27, .78) 47%, rgba(12, 13, 27, .86) 76%); }
+  .banner--lead.banner--left::before { background: linear-gradient(270deg, rgba(12, 13, 27, 0) 24%, rgba(12, 13, 27, .78) 47%, rgba(12, 13, 27, .86) 76%); }
+  /* slim und std: hoch genug, dass vom 16:9-Bild rund drei Viertel zu sehen sind; Text unten */
+  .banner--std { min-height: max(520px, var(--wrap) * .44); }
+  .banner--slim { min-height: max(440px, var(--wrap) * .4); align-items: flex-end; }
+  /* Verlauf hängt am Text (wächst mit), nicht an der Bannerhöhe */
+  .banner--slim::before { display: none; }
+  .banner--slim .banner__txt::before { content: ""; position: absolute; z-index: -1; inset: calc(-1 * var(--sp-56)) 0 0; background: linear-gradient(180deg, rgba(12, 13, 27, 0), rgba(12, 13, 27, .74) 84px, rgba(12, 13, 27, .94)); }
+  .banner--slim .banner__txt {
+    position: relative; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: end; gap: var(--sp-40);
+    width: 100%; margin: 0; padding: var(--sp-28) var(--sp-40);
+  }
+  .banner--slim .banner__desc { max-width: 52ch; margin-bottom: 0; }
+  .banner--slim .banner__side { display: grid; justify-items: end; text-align: right; }
+}
+/* Handy: Bild ganz und unbeschnitten oben, Text darunter */
+@media (max-width: 860px) {
+  .missions__list .banner { min-height: 0; flex-direction: column; align-items: stretch; }
+  .missions__list .banner::before, .missions__list .banner__txt::before { display: none; }
+  .missions__list .banner__media { position: relative; inset: auto; z-index: 0; aspect-ratio: 16 / 9; }
+  .missions__list .banner__txt { padding: var(--sp-20) var(--sp-24) var(--sp-24); }
+  .banner--lead .title { font-size: 44px; }
+  .banner__txt .banner__win { font-size: 28px; }
+}
+/* ---------- lifeline (C3): Zeitstrahl, sticky unter der Nav ----------
+   Aeltester Eintrag links. Fuellung der Linie = Weg bis zur aktiven Station (nur transform). */
+.lifeline {
+  position: sticky; top: var(--nav-h); z-index: 40; margin-bottom: var(--sp-16);
+  padding: var(--sp-4) 0 var(--sp-6);
+  background: var(--bg); background: color-mix(in srgb, var(--bg) 90%, transparent); border-radius: var(--radius-md);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+}
+.lifeline ol { position: relative; display: flex; list-style: none; }
+.lifeline ol::before, .lifeline ol::after {
+  content: ""; position: absolute; height: 1px; top: calc(var(--sp-8) + var(--fs-sm) + var(--sp-6) + var(--sp-10) / 2);
+  left: calc(100% / (2 * var(--n))); right: calc(100% / (2 * var(--n)));
+}
+.lifeline ol::before { background: var(--line); }
+.lifeline ol::after { background: var(--lime); transform-origin: left; transform: scaleX(var(--p, 1)); transition: transform .3s var(--ease); }
+.lifeline li { flex: 1 1 0; min-width: 0; }
+.lifeline__m { display: grid; justify-items: center; gap: var(--sp-6); width: 100%; min-height: 44px; padding: var(--sp-8) var(--sp-4) 0; color: var(--muted); transition: transform .12s var(--ease-out); }
+.lifeline__m b { font-family: var(--display); font-weight: 700; font-size: var(--fs-sm); line-height: 1; letter-spacing: .08em; }
+.lifeline__m i { position: relative; z-index: 1; width: var(--sp-10); height: var(--sp-10); border-radius: 50%; border: 1px solid var(--muted); background: var(--bg); transition: transform .3s var(--ease), background-color .3s var(--ease); }
+.lifeline__m span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--fs-2xs); line-height: 1.3; }
+.lifeline__m:hover b, .lifeline__m:hover span, .lifeline__m[aria-current] b, .lifeline__m[aria-current] span { color: var(--cream); }
+.lifeline__m:hover i { border-color: var(--lime); }
+.lifeline__m[aria-current] i { background: var(--lime); border-color: var(--lime); transform: scale(1.4); box-shadow: 0 0 0 2px var(--bg), 0 0 0 3px var(--lime); }
+@media (max-width: 700px) { .lifeline__m span { display: none; } .lifeline { margin-bottom: var(--sp-12); } }
+.missions__list button { scroll-margin-top: calc(var(--nav-h) + var(--sp-72) + var(--sp-16)); }   /* Kopfzeile und Zeitstrahl */
+.missions__list .banner { scroll-margin-top: calc(var(--nav-h) + var(--sp-72) + var(--sp-8)); }
+@media (max-height: 520px) and (max-width: 860px) {
+  .lifeline { position: static; }
+}
+/* ---------- career edition banner ---------- */
+.edition {
+  position: relative; overflow: hidden; isolation: isolate; border-radius: var(--radius);
+  display: grid; grid-template-columns: 1.05fr 1fr; align-items: center; gap: var(--sp-40);
+  padding: var(--sp-72) var(--sp-72) var(--sp-56); min-height: 540px; margin-top: var(--gap);
+  background: var(--edition-bg);
+}
+.edition__palms { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; opacity: .55; }
+.edition__kicker {
+  position: absolute; top: var(--sp-24); left: var(--sp-72);
+  font-family: var(--body); font-weight: 500; font-size: var(--fs-sm); letter-spacing: .62em; text-transform: uppercase; color: rgba(255, 255, 255, .5);
+}
+.edition__box {
+  position: relative; width: min(330px, 100%); aspect-ratio: 712 / 1024; justify-self: center;
+  border: 7px solid var(--frame); border-radius: var(--radius-sm); overflow: hidden;
+  box-shadow: var(--shadow-plum);
+  transform: rotate(-1.5deg); transition: transform .6s var(--ease);
+}
+.edition:hover .edition__box { transform: rotate(0deg) scale(1.01); }
+.edition__box img:first-child { width: 100%; height: 100%; object-fit: cover; }
+.edition__box::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 58%, rgba(12, 13, 27, .65)); }
+.edition__logo { position: absolute !important; left: 50%; bottom: 5%; width: 74% !important; height: auto !important; translate: -50% 0; z-index: 1; filter: drop-shadow(var(--shadow-1)); }
+.edition__txt .title { margin-bottom: var(--sp-14); }
+.edition__txt p { font-size: var(--fs-lg); font-weight: 500; line-height: 1.4; color: var(--white); max-width: 30ch; margin-bottom: var(--sp-20); }
+@media (max-width: 860px) {
+  .edition { grid-template-columns: 1fr; padding: var(--sp-64) var(--sp-24) var(--sp-32); gap: var(--sp-28); text-align: left; }
+  .edition__kicker { left: var(--sp-24); letter-spacing: .4em; }
+  .edition__box { width: min(260px, 70%); }
+}
+/* Edition: Kicker war Weiß 50 % (3,9:1), Text sitzt mobil am rosa Verlaufsende (3,6:1) */
+.edition__kicker { color: rgba(255, 255, 255, .8); }
+@media (max-width: 860px) {
+  .edition__txt { position: relative; }
+  .edition__txt::before {
+    content: ""; position: absolute; z-index: -1; left: calc(-1 * var(--sp-24)); right: calc(-1 * var(--sp-24)); bottom: calc(-1 * var(--sp-32)); top: calc(-1 * var(--sp-40));
+    background: linear-gradient(180deg, rgba(12, 13, 27, 0), rgba(12, 13, 27, .42) var(--sp-40));
+  }
+}
+.edition__txt p { line-height: 1.45; }
+@media (min-width: 1200px) {
+  .edition { padding-inline: 8%; min-height: 640px; }
+  .edition__kicker { left: 8%; }
+  .edition__box { width: min(400px, 100%); }
+  .edition__txt .title { font-size: clamp(64px, 6.4vw, 108px); }
+  .edition__txt p { font-size: var(--fs-xl); max-width: 36ch; }
+}

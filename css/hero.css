@@ -1,0 +1,34 @@
+/* css/hero.css: Hero „Postkarte“ (Prototyp 1, Variante 1, von Björn mit BM-Schriftzug ausgewählt, 2026-12-23).
+   Links Schriftzug, Rolle, Angebot, Knöpfe; rechts das Bild im hellen Rahmen; darunter die Kennzahlen. Kein Skript.
+   Die Scherben-Fassung liegt im lokalen Backup. */
+.hero { min-height: calc(100svh - var(--nav-h)); display: grid; grid-template-rows: 1fr auto; gap: var(--sp-32); padding: var(--sp-16) 0 var(--sp-40); }
+.hero__top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-40); align-items: center; }
+.hero__txt { display: grid; gap: var(--sp-20); justify-items: start; }
+.hero__logo { position: relative; width: 100%; max-width: clamp(420px, calc((100svh - 560px) * 2.08), 860px); margin-bottom: var(--sp-16); }   /* so breit, wie die Fensterhöhe erlaubt */
+.hero__numeral { width: 100%; height: auto; }
+.hero__wordmark { position: absolute; left: 6%; top: 29%; width: 55%; height: auto; transform: rotate(-2deg); }
+.hero__role { font-family: var(--display); font-weight: 700; text-transform: uppercase; color: var(--pink); font-size: clamp(24px, 2.6vw, 44px); line-height: 1.05; }
+.hero__offer { font-size: clamp(var(--fs-lg), 1.25vw, var(--fs-xl)); line-height: 1.5; color: var(--ink); max-width: 46ch; text-wrap: pretty; }
+.hero__cta { display: flex; flex-wrap: wrap; gap: var(--sp-12); align-items: center; }
+.pill--ghost { border: 1px solid rgba(255, 244, 204, .34); color: var(--cream); background: rgba(12, 13, 27, .35); }
+.pill--ghost:hover { border-color: var(--cream); }
+.hero__card { justify-self: end; margin-right: var(--sp-12); width: clamp(280px, calc((100svh - var(--nav-h) - 250px) * .8), min(40vw, 620px)); aspect-ratio: 4 / 5; padding: var(--sp-12); background: var(--cream); border-radius: var(--radius-sm); box-shadow: var(--shadow-3), var(--glow-violet); transform: rotate(2.4deg); }
+.hero__card img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; color: var(--bg); border-radius: var(--radius-xs); }
+.hero__proof { display: grid; grid-template-columns: 1.35fr 1fr 1fr; gap: var(--sp-32); padding-top: var(--sp-24); border-top: 1px solid var(--line); }
+.kpi b { display: block; font-family: var(--display); font-weight: 800; color: var(--cream); line-height: .95; text-transform: uppercase; text-wrap: balance; overflow-wrap: anywhere; font-size: clamp(28px, 3.1vw, 58px); }
+.kpi span { display: block; max-width: 48ch; font-size: clamp(var(--fs-sm), 1vw, var(--fs-lg)); line-height: 1.4; color: var(--muted); margin-top: var(--sp-6); text-wrap: balance; }
+@media (prefers-reduced-motion: no-preference) {
+  .hero__card { animation: cardIn .7s var(--ease-out) both; }
+  @keyframes cardIn { from { opacity: 0; transform: translateY(48px) rotate(7deg); } }
+}
+/* Das Radio sitzt fest unten links: ohne diesen Rand läge es auf den Kennzahlen */
+@media (min-width: 861px) { .hero { padding-bottom: 76px; } }
+@media (max-width: 860px) {
+  .hero { gap: var(--sp-28); padding: var(--sp-8) 0 0; min-height: 0; }
+  /* Kennzahlen beginnen unter dem ersten Bildschirm, sonst liegt das Radio auf der ersten Zahl */
+  .hero__top { grid-template-columns: 1fr; gap: var(--sp-24); align-content: start; min-height: calc(100svh - var(--nav-h) - var(--sp-24)); }
+  .hero__card { order: -1; justify-self: center; width: min(64%, 34svh); margin: var(--sp-12) 0 0; padding: var(--sp-8); }
+  .hero__txt { gap: var(--sp-14); }
+  .hero__logo { max-width: min(100%, 420px); margin-bottom: var(--sp-4); }
+  .hero__proof { grid-template-columns: 1fr; gap: var(--sp-20); }
+}

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n="page.arsenal.title">Arsenal &amp; Training – Björn Müller</title>
+<meta name="description" content="Skills, tools, education and certifications of Björn Müller: product ownership, workflow automation and agentic AI.">
+<meta name="theme-color" content="#0c0d1b">
+
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Björn Müller">
+<meta property="og:title" content="Arsenal – Björn Müller">
+<meta property="og:description" content="Skills, tools, education and certifications of Björn Müller: product ownership, workflow automation and agentic AI.">
+<meta property="og:url" content="https://bjoernmueller13.github.io/arsenal.html">
+<meta property="og:image" content="https://bjoernmueller13.github.io/img/v3/hero-portrait-wide-830.jpg">
+<meta property="og:image:width" content="830">
+<meta property="og:image:height" content="519">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Arsenal – Björn Müller">
+<meta name="twitter:description" content="Skills, tools, education and certifications of Björn Müller: product ownership, workflow automation and agentic AI.">
+<meta name="twitter:image" content="https://bjoernmueller13.github.io/img/v3/hero-portrait-wide-830.jpg">
+
+<link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/figtree-400-700-latin.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/sofia-sans-extra-condensed-600-800-latin.woff2">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/arsenal.css">
+</head>
+<body>
+
+<a class="skip-link" href="#top" data-i18n="skip.link">Skip to content</a>
+
+<div id="langAnnounce" class="sr-only" role="status" aria-live="polite"></div>
+
+<noscript>
+  <div class="wrap noscript__box">
+    <p class="banner__desc">This page needs JavaScript to show its content. <a href="index.html" style="color:var(--pink);text-decoration:underline">Go to the start page</a></p>
+  </div>
+</noscript>
+
+<header class="nav">
+  <a class="nav__mark" href="index.html" aria-label="Björn Müller – home" data-i18n-aria="nav.home"><img src="img/v2/mark.png" alt="" width="337" height="153"></a>
+  <nav class="nav__links" aria-label="Main navigation" data-i18n-aria="nav.main">
+    <a href="missions.html" data-i18n="menu.missions">Missions</a>
+    <a href="arsenal.html" data-i18n="menu.arsenal" aria-current="page">Arsenal</a>
+    <a href="off-duty.html" data-i18n="menu.offduty">Off Duty</a>
+  </nav>
+  <div class="nav__right">
+    <a class="pill pill--pink pill--sm" href="#contact" data-i18n="nav.hire">Hire Me</a>
+    <button class="nav__burger" aria-label="Open menu" data-i18n-aria="nav.menuOpen" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+  </div>
+</header>
+
+<nav class="menu" id="menu" aria-label="Main navigation" data-i18n-aria="nav.main">
+  <ul>
+    <li><a href="index.html"><small>01</small><span data-i18n="menu.home">Home</span></a></li>
+    <li><a href="missions.html"><small>02</small><span data-i18n="menu.missions">Missions</span></a></li>
+    <li><a href="arsenal.html" aria-current="page"><small>03</small><span data-i18n="menu.arsenal">Arsenal &amp; Training</span></a></li>
+    <li><a href="off-duty.html"><small>04</small><span data-i18n="menu.offduty">Off Duty</span></a></li>
+    <li><a href="#contact"><small>05</small><span data-i18n="menu.contact">Contact</span></a></li>
+  </ul>
+</nav>
+
+<main id="top">
+
+  <header class="phead wrap"><h1 class="phead__h" id="pageH" data-i18n="menu.arsenal">Arsenal &amp; Training</h1><p class="phead__p" data-i18n="page.arsenal.lede">Skills, tools, education and certifications at a glance.</p></header>
+
+  <section class="band" id="arsenal" aria-labelledby="arsenalHeading">
+    <div class="wrap">
+      <div class="sechead reveal"><h2 class="grad-h" id="arsenalHeading" data-i18n="section.arsenal">Arsenal</h2><span class="textlink" data-i18n="section.arsenalSub">Skills &amp; tools</span></div>
+      <div class="arsenal" id="arsenalGrid"></div>
+      <div class="stats reveal">
+        <div class="stats__head"><h3 data-i18n="stats.title">Player Stats</h3><span data-i18n="stats.sub">Self-assessed · updated 10/2026</span></div>
+        <div class="stats__grid" id="stats"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap block" id="training" aria-labelledby="trainingHeading">
+    <div class="sechead reveal"><h2 class="grad-h" id="trainingHeading" data-i18n="section.training">Training Records</h2><span class="textlink" data-i18n="section.trainingSub">Education &amp; certifications</span></div>
+    <div class="news news--compact" id="trainingList"></div>
+  </section>
+
+</main>
+
+<footer class="foot" id="contact" tabindex="-1" aria-labelledby="contactHeading">
+  <h2 class="grad-h foot__h" id="contactHeading" data-i18n="section.contact">Contact</h2>
+  <div class="foot__lockup" aria-hidden="true">
+    <img class="lockup__numeral" src="img/v2/numeral.png" alt="" width="1450" height="696" loading="lazy">
+    <img class="lockup__wordmark" src="img/v2/wordmark.png" alt="" width="1033" height="626" loading="lazy">
+  </div>
+  <a class="foot__cta" href="mailto:bjoern.mueller92@gmail.com">
+    <b><img src="img/v2/mark.png" alt="" width="337" height="153"> <span data-i18n="foot.cta.title">Get in touch</span></b>
+    <span data-i18n="foot.cta.desc">Product ownership, workflow automation or agentic AI on your roadmap? Send a message and get a reply within two days.</span>
+  </a>
+  <ul class="foot__social">
+    <li><a href="https://www.linkedin.com/in/bjoern-mueller" target="_blank" rel="noopener" aria-label="LinkedIn" data-i18n-aria="foot.linkedin"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg></a></li>
+    <li><a href="https://www.xing.com/profile/Bjoern_Mueller192" target="_blank" rel="noopener" aria-label="Xing" data-i18n-aria="foot.xing"><svg viewBox="0 0 24 24"><path d="M5.3 6.6h3.2l1.9 3.4-2.6 4.6H4.6l2.6-4.6zM15.9 2.5h3.3l-5.5 9.8 3.6 6.9H14l-3.6-6.9z"/></svg></a></li>
+    <li><a href="mailto:bjoern.mueller92@gmail.com" aria-label="E-Mail" data-i18n-aria="foot.email"><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3zm2 2v.4l7 4.6 7-4.6V7zm14 2.8-7 4.6-7-4.6V17h14z"/></svg></a></li>
+  </ul>
+  <ul class="foot__links">
+    <li><a href="rechtliches.html#kontakt" data-i18n="foot.imprint">Contact &amp; legal</a></li>
+    <li><a href="rechtliches.html#datenschutz" data-i18n="foot.privacy">Privacy</a></li>
+    <li><a href="rechtliches.html#bildnachweise" data-i18n="foot.credits">Image credits</a></li>
+  </ul>
+  <p class="foot__credit" data-i18n="foot.music">Music: Tomasz Kucza (CC BY 4.0)</p>
+  <p class="foot__credit foot__premise" data-i18n="footer.gtaPremise">This portfolio website is designed in the visual style of Grand Theft Auto VI &ndash; an independent design experiment, not affiliated with Rockstar Games.</p>
+  <div class="rating">
+    <div class="rating__box"><b aria-hidden="true">&#9733;</b><small data-i18n="foot.rating.badge">TEAM<br>PLAYER</small></div>
+    <p><span data-i18n="foot.rating.line1">Agile Ceremonies, Strong Coffee, Frequent Travel, Mild Spanish, Repeated Use of Post-its.</span> <span data-i18n="foot.rating.line2">In-Office and Remote Missions.</span></p>
+  </div>
+</footer>
+
+<script src="i18n.js"></script>
+<script src="content/site.js"></script>
+<script src="content/arsenal.js"></script>
+<script src="content/training.js"></script>
+<script src="content/missions.js"></script>
+<script src="js/core.js"></script>
+<script src="js/arsenal.js"></script>
+<script src="js/menu.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

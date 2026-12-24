@@ -1,0 +1,572 @@
+/* css/base.css: Grundlage: Schriften, Tokens, Reset, Atome, Topstrip, Nav, Menü, Lockup, Footer, Radio, Sammelregeln aus den Blöcken C7/C8/B6.
+   Aus v2.css aufgeteilt (Paket F1). Ladereihenfolge siehe index-v2.html. */
+/* =========================================================
+   Björn Müller – portfolio
+   Type: Figtree (Fließtext),
+         Sofia Sans Extra Condensed (Überschriften),
+         wordmark = Pricedown Black, rendered as fixed image (Typodermic Desktop EULA).
+   ========================================================= */
+
+/* Schriften lokal gehostet (SIL OFL 1.1, siehe fonts/OFL.txt).
+   Beide Familien sind Variable Fonts: je Subset eine Datei, die den
+   gesamten Gewichtsbereich abdeckt. Verwendete Schnitte: Figtree 400–700,
+   Sofia Sans Extra Condensed 600–800. */
+/* latin */
+@font-face {
+  font-family: "Figtree";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../fonts/figtree-400-700-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: "Figtree";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../fonts/figtree-400-700-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: "Sofia Sans Extra Condensed";
+  font-style: normal;
+  font-weight: 600 800;
+  font-display: swap;
+  src: url("../fonts/sofia-sans-extra-condensed-600-800-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: "Sofia Sans Extra Condensed";
+  font-style: normal;
+  font-weight: 600 800;
+  font-display: swap;
+  src: url("../fonts/sofia-sans-extra-condensed-600-800-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* Design-Tokens. Werte und Rollen sind in DESIGN.md dokumentiert.
+   Regel: Farb-Hexwerte, Schriftgrößen, Radien und Schatten nur hier;
+   Regeln darunter greifen ausschließlich über var(). Ausnahmen stehen in DESIGN.md. */
+:root {
+  /* Farben: Grund, Flächen, Text */
+  --bg: #0c0d1b;
+  --bg-2: #15142a;
+  --plum: #1c1626;
+  --navy: #1d1c37;
+  --navy-2: #2c2a52;
+  --frame: #1b0f33;
+  --cream: #fff4cc;
+  --ink: #ebe7f6;
+  --muted: #a8a3c4;
+  --line: #3d3d49;
+  --white: #fff;
+  /* Pastell-Akzente, je mit eigener Textfarbe für Pillen */
+  --pink: #fed6e3;   --pink-ink: #683c56;
+  --peach: #ffd8a6;  --peach-ink: #2a1a10;
+  --lime: #ecffa0;   --lime-ink: #1f2408;
+  --lilac: #dccfff;  --lilac-ink: #2e2160;
+  /* Topstrip und Fenster-Mockup im Exxeta-Banner */
+  --strip-ink: #45284f;
+  --strip-palm: #5c4068;
+  --dot-red: #ff6b8b; --dot-amber: #ffd27a; --dot-green: #a8e87a;
+  /* Verläufe */
+  --sunset: linear-gradient(90deg, #e77fc0 0%, #f39bb3 45%, #f7c8a0 100%);
+  --sunset-v: linear-gradient(180deg, #e98fc4 0%, #f0b6c0 55%, #f3cdb3 100%);
+  --strip-bg: linear-gradient(90deg, #a47fcb 0%, #d890b6 24%, #f0a9a6 40%, #ffc3a0 50%, #f0a9a6 60%, #d890b6 76%, #a47fcb 100%);
+  --edition-bg: linear-gradient(180deg, #3b3478 0%, #6c3d8e 48%, #c4609b 82%, #e3849a 100%);
+  --menu-bg: radial-gradient(120% 90% at 80% 110%, #6b2a6e 0%, #241743 40%, var(--bg) 75%);
+
+  /* Schriftgrößen. Text fix, Display fluid zwischen zwei festen Stufen. */
+  --fs-2xs: 12px;
+  --fs-xs: 13px;
+  --fs-sm: 14px;
+  --fs-md: 15px;
+  --fs-base: 16px;
+  --fs-lg: 17px;
+  --fs-sub: 20px;
+  --fs-xl: 22px;
+  --fs-2xl: 32px;
+  --fs-3xl: 34px;
+  --fs-4xl: 40px;
+  --fs-5xl: 46px;
+  --fs-lead: clamp(21px, 2.35vw, 33px);
+  --fs-tag: clamp(24px, 2.6vw, var(--fs-3xl));
+  --fs-display-s: clamp(var(--fs-3xl), 3.4vw, var(--fs-5xl));
+  --fs-display: clamp(var(--fs-4xl), 4.8vw, 64px);
+  --fs-display-xl: clamp(48px, 10vw, 108px);
+  --fs-stat: clamp(54px, 6.3vw, 72px);
+
+  /* Abstände: Name = Pixelwert. Unter 16 px in 2er-Schritten, darüber in 4er/8er-Schritten. */
+  --sp-4: 4px;   --sp-6: 6px;   --sp-8: 8px;   --sp-10: 10px;
+  --sp-12: 12px; --sp-14: 14px; --sp-16: 16px; --sp-20: 20px;
+  --sp-24: 24px; --sp-28: 28px; --sp-32: 32px; --sp-40: 40px;
+  --sp-48: 48px; --sp-56: 56px; --sp-64: 64px; --sp-72: 72px;
+  /* Sektionsrhythmus: Abstand ÜBER jeder Top-Level-Sektion. Jede Sektion
+     setzt nur padding-top, nie padding-bottom, damit der sichtbare Abstand
+     genau ein Wert ist. vw-basiert (nicht vh), damit er auf hohen Monitoren
+     nicht aufbläht. */
+  --gap: clamp(64px, 8vw, 120px);
+  --gap-sm: clamp(40px, 5vw, 72px);
+  --nav-h: 84px;
+
+  /* Radien */
+  --radius-xs: 2px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius: 20px;
+  --radius-pill: 999px;
+
+  /* Schatten: Tiefe nur für Schwebendes, Glühen nur für Pillen und Neon */
+  --shadow-1: 0 6px 14px rgba(0, 0, 0, .5);
+  --shadow-2: 0 10px 30px rgba(0, 0, 0, .45);
+  --shadow-3: 0 24px 60px rgba(0, 0, 0, .55);
+  --shadow-4: 0 30px 120px rgba(0, 0, 0, .6);
+  --shadow-plum: 0 30px 70px rgba(27, 15, 51, .55);
+  --glow-pink: 0 2px 75px rgba(255, 179, 199, .45);
+  --glow-violet: 0 40px 120px rgba(124, 58, 160, .38);
+  --glow-neon: 0 0 70px rgba(255, 95, 154, .35);
+
+  --wrap: min(1600px, 100vw - 80px);   /* eine Breite für alles (Wunsch Björn, 2026-12-24); bis 860 px siehe unten */
+  --display: "Sofia Sans Extra Condensed", "Arial Narrow", sans-serif;
+  --body: "Figtree", "Avenir Next", system-ui, sans-serif;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --ease-out: cubic-bezier(.23, 1, .32, 1);
+  --ease-in-out: cubic-bezier(.77, 0, .175, 1);
+}
+@media (max-width: 860px) { :root { --nav-h: 64px; --wrap: calc(100vw - 32px); } }   /* Handy: 16 px Rand je Seite */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: var(--fs-base);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+img, svg { display: block; max-width: 100%; }
+/* Fokus per Tab nach oben: Ziel nicht hinter der fixierten Kopfzeile */
+a, button { scroll-margin-top: calc(var(--nav-h) + var(--sp-16)); }
+:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; border-radius: var(--radius-sm); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* visible only once a keyboard user tabs to it */
+.skip-link {
+  position: absolute; top: var(--sp-12); left: var(--sp-12); z-index: 200; transform: translateY(-72px);
+  background: var(--lime); color: var(--lime-ink);
+  padding: var(--sp-12) var(--sp-20); border-radius: var(--radius-pill);
+  font-family: var(--body); font-weight: 600; font-size: var(--fs-sm);
+  transition: transform .2s var(--ease-out);
+}
+.skip-link:focus { transform: none; }
+/* shown only when JavaScript doesn't run, so this short summary replaces
+   the JS-rendered page instead of leaving visitors with an empty shell */
+.noscript__box { padding: var(--gap) 0 var(--gap-sm); }
+.noscript__box .eyebrow { font-size: var(--fs-base); }
+/* toggled briefly during a language-switch re-render so new content
+   appears instantly instead of replaying scroll-reveal / fill animations */
+.no-anim, .no-anim * { transition: none !important; animation: none !important; }
+.wrap { width: min(var(--wrap), calc(100% - 2 * var(--sp-16))); margin-inline: auto; }
+/* ---------- atoms ---------- */
+.pill {
+  display: inline-flex; align-items: center; gap: var(--sp-10);
+  padding: var(--sp-14) var(--sp-24); border-radius: var(--radius-pill);
+  font-family: var(--body); font-weight: 600; font-size: var(--fs-md); line-height: 1;
+  transition: transform .25s var(--ease);
+  white-space: nowrap;
+}
+@media (hover: hover) { .pill:hover { transform: translateY(-2px); filter: brightness(1.04); } }
+/* Druckgefühl aller Knöpfe; Klassen mit eigener transition führen transform selbst mit */
+:where(button) { transition: transform .12s var(--ease-out); }
+button:active, .pill:active { transform: scale(.97); transition-duration: .12s; }
+.pill i { font-style: normal; transition: transform .25s var(--ease); }
+.pill:hover i { transform: translateX(3px); }
+.pill--sm { padding: var(--sp-10) var(--sp-16); font-size: var(--fs-xs); }
+.pill--pink  { background: var(--pink);  color: var(--pink-ink); }
+.pill--peach { background: var(--peach); color: var(--peach-ink); }
+.pill--lime  { background: var(--lime);  color: var(--lime-ink); }
+.pill--lilac { background: var(--lilac); color: var(--lilac-ink); }
+.pill--glow  { box-shadow: var(--glow-pink); }
+
+.eyebrow {
+  font-family: var(--display); font-weight: 700; font-size: var(--fs-sm);
+  letter-spacing: .06em; text-transform: uppercase; color: var(--cream);
+  margin-bottom: var(--sp-4);
+}
+.title {
+  font-family: var(--display); font-weight: 700; text-transform: uppercase;
+  color: var(--cream); line-height: .9; letter-spacing: 0;
+  font-size: var(--fs-display);
+}
+.grad-h, .story__h {
+  background: var(--sunset); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.chips { display: flex; flex-wrap: wrap; gap: var(--sp-6); }
+.chip {
+  font-size: var(--fs-xs); padding: var(--sp-6) var(--sp-12); border-radius: var(--radius-pill);
+  background: rgba(255, 244, 204, .08); border: 1px solid rgba(255, 244, 204, .16); color: var(--ink);
+}
+.textlink { font-size: var(--fs-sm); font-weight: 500; color: var(--ink); display: inline-flex; gap: var(--sp-8); align-items: center; }
+.textlink i { font-style: normal; transition: transform .25s var(--ease); }
+a.textlink:hover i { transform: translateX(3px); }
+/* ---------- top strip + nav ---------- */
+.topstrip {
+  position: relative; display: grid; place-items: center; height: 60px; overflow: hidden; color: var(--strip-palm);
+  background: var(--strip-bg);
+}
+.topstrip__palms { position: absolute; inset: 0; pointer-events: none; }
+.topstrip__palms svg { position: absolute; top: 0; height: 100%; width: clamp(64px, 28vw, 600px); opacity: .92; }
+.topstrip__palms svg:first-child { left: 0; }
+.topstrip__palms svg:last-child { right: 0; transform: scaleX(-1); }
+.topstrip__text {
+  position: relative; display: inline-flex; align-items: center; gap: var(--sp-32);
+  font-family: var(--body); font-weight: 600; font-size: var(--fs-2xs);
+  letter-spacing: .3em; text-transform: uppercase; color: var(--strip-ink);
+}
+.topstrip__bird { width: 46px; height: auto; fill: var(--strip-palm); flex: none; }
+@media (max-width: 520px) { .topstrip { height: 44px; } .topstrip__bird { display: none; } }
+/* nav */
+.nav {
+  position: sticky; top: 0; z-index: 50;
+  display: flex; justify-content: space-between; align-items: center;
+  /* bündig mit dem Inhalt, nicht am Fensterrand */
+  padding: var(--sp-16) max(var(--sp-24), calc((100% - var(--wrap)) / 2)); height: var(--nav-h);
+  transition: background .3s;
+}
+.nav.is-scrolled { background: rgba(12, 13, 27, .88); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+.nav__mark img { height: 34px; width: auto; }
+.nav__right { display: flex; align-items: center; gap: var(--sp-16); }
+.nav__links { display: flex; justify-content: center; gap: clamp(var(--sp-28), 4vw, var(--sp-56)); }
+.nav__links a { position: relative; display: inline-flex; align-items: center; min-height: var(--touch); font-family: var(--display); font-weight: 700; font-size: 28px; line-height: 1; text-transform: uppercase; white-space: nowrap; color: var(--cream); }
+.nav__links a[aria-current="page"] { color: var(--lime); text-decoration: underline 3px var(--lime); text-underline-offset: 8px; }
+@media (hover: hover) { .nav__links a:hover { color: var(--pink); } }
+.nav__right .pill { font-family: var(--display); font-weight: 700; font-size: 24px; line-height: 1; text-transform: uppercase; padding: var(--sp-12) var(--sp-24); }
+@media (max-width: 860px) { .nav__right .pill { font-size: 20px; padding: var(--sp-10) var(--sp-20); } }
+/* 32px tall (was 22px): WCAG 2.5.8 wants at least 24px, this clears it with
+   comfortable room instead of sitting exactly on the minimum. */
+.nav__burger { width: 32px; height: 32px; position: relative; z-index: 60; }
+.nav__burger span {
+  position: absolute; left: 4px; right: 4px; height: 4px; border-radius: var(--radius-xs); background: var(--white);
+  transition: transform .35s var(--ease-in-out);
+}
+.nav__burger span:first-child { top: 9px; }
+.nav__burger span:last-child { top: 19px; }
+.menu-open .nav__burger span:first-child { transform: translateY(5px) rotate(45deg); }
+.menu-open .nav__burger span:last-child { transform: translateY(-5px) rotate(-45deg); }
+.menu {
+  position: fixed; inset: 0; z-index: 45; display: grid; place-items: safe center; overflow: auto; padding: var(--nav-h) 0 var(--sp-16);
+  background: var(--menu-bg);
+  clip-path: circle(0% at calc(100% - 55px) 36px);
+  transition: clip-path .3s var(--ease-in-out), visibility 0s linear .3s;
+  visibility: hidden;
+}
+.menu-open .menu { clip-path: circle(150% at calc(100% - 55px) 36px); visibility: visible; transition: clip-path .45s var(--ease-in-out); }
+.menu ul { list-style: none; }
+.menu li { overflow: hidden; }
+.menu a {
+  display: flex; align-items: baseline; gap: var(--sp-16);
+  font-family: var(--display); font-weight: 800; text-transform: uppercase;
+  font-size: min(var(--fs-display-xl), 13svh); line-height: .98; color: var(--cream);   /* svh: Querformat */
+  transform: translateY(105%); transition: transform .3s var(--ease-out), color .2s;
+}
+.menu a:hover, .menu a[aria-current="page"] { color: var(--pink); }
+.menu small { font-family: var(--body); font-size: var(--fs-md); font-weight: 600; color: var(--muted); letter-spacing: .1em; }
+.menu-open .menu a { transform: none; transition-duration: .35s, .2s; }
+.menu-open .menu li:nth-child(2) a { transition-delay: .025s; }
+.menu-open .menu li:nth-child(3) a { transition-delay: .05s; }
+.menu-open .menu li:nth-child(4) a { transition-delay: .075s; }
+.menu-open .menu li:nth-child(5) a { transition-delay: .1s; }
+.lockup {
+  position: relative; width: min(980px, 84vw, calc((100svh - 340px) * 2.08));
+  opacity: var(--reveal, 0);
+  transform: scale(calc(.8 + .2 * var(--reveal, 0)));
+}
+.lockup__numeral { width: 100%; height: auto; }
+.lockup__wordmark {
+  position: absolute; left: 7%; top: 30%; width: 54%; height: auto;
+  opacity: var(--word, 0);
+  transform: translateY(calc((1 - var(--word, 0)) * 40px)) rotate(-2deg);
+  filter: drop-shadow(var(--shadow-2));
+}
+.story__h { font-family: var(--body); font-weight: 600; font-size: var(--fs-display); line-height: 1.06; letter-spacing: -.01em; margin-bottom: var(--sp-16); width: fit-content; }
+/* ---------- Seitenkopf der Unterseiten ---------- */
+.phead { padding: var(--sp-56) 0 0; }
+.phead__h { font-family: var(--display); font-weight: 800; text-transform: uppercase; color: var(--cream); font-size: clamp(64px, 9.6vw, 140px); line-height: 1; }
+.phead__p { font-size: var(--fs-lg); color: var(--ink); max-width: 56ch; margin-top: var(--sp-12); }
+/* ---------- section heads ---------- */
+.sechead { display: flex; justify-content: space-between; align-items: baseline; gap: var(--sp-16); margin-bottom: var(--sp-20); }
+.sechead h2 { font-family: var(--body); font-weight: 600; font-size: var(--fs-2xl); letter-spacing: -.01em; }
+/* ---------- mission banners ---------- */
+.banner {
+  position: relative; min-height: 440px; border-radius: var(--radius); overflow: hidden;
+  display: flex; align-items: center; isolation: isolate; background: var(--bg-2);
+}
+.banner__media { position: absolute; inset: 0; z-index: -2; }
+.banner__media img, .banner__media svg { width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50% 50%); transition: transform 1.2s var(--ease); }
+.banner:hover .banner__media img, .banner:hover .banner__media svg { transform: scale(1.03); }
+.banner::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(90deg, rgba(12, 13, 27, 0) 34%, rgba(12, 13, 27, .82) 76%);
+}
+.banner--left::before { background: linear-gradient(270deg, rgba(12, 13, 27, 0) 34%, rgba(12, 13, 27, .82) 76%); }
+.banner__txt { margin-left: auto; width: min(440px, 46%); padding: var(--sp-40) var(--sp-56) var(--sp-40) 0; }
+.banner--left .banner__txt { margin-left: 0; margin-right: auto; padding: var(--sp-40) 0 var(--sp-40) var(--sp-56); }
+.banner__company { font-family: var(--display); font-weight: 700; font-size: var(--fs-sub); color: var(--pink); text-transform: uppercase; letter-spacing: .02em; margin: var(--sp-10) 0; line-height: 1.05; }
+.banner__desc { font-size: var(--fs-md); font-weight: 500; line-height: 1.45; color: var(--white); margin-bottom: var(--sp-16); max-width: 36ch; }
+.banner__reward { display: flex; gap: var(--sp-10); align-items: baseline; font-size: var(--fs-xs); color: var(--cream); margin-bottom: var(--sp-20); }
+.banner__reward b { font-family: var(--display); font-weight: 800; color: var(--lime); font-size: var(--fs-base); letter-spacing: .06em; }
+.banner__grade::after {
+  content: ""; position: absolute; inset: 0; mix-blend-mode: soft-light; pointer-events: none;
+  background: linear-gradient(160deg, rgba(122, 46, 216, .55), rgba(232, 53, 142, .35) 55%, rgba(255, 161, 61, .3));
+}
+
+.band { padding: var(--gap) 0 var(--gap-sm); background: linear-gradient(180deg, var(--bg) 0%, var(--plum) 14%, var(--plum) 86%, var(--bg) 100%); }
+.stats { margin-top: var(--sp-16); border-radius: var(--radius); background: rgba(255, 255, 255, .035); border: 1px solid rgba(255, 255, 255, .06); padding: var(--sp-28); }
+.stats__head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: var(--sp-20); gap: var(--sp-12); flex-wrap: wrap; }
+.stats__head h3 { font-family: var(--display); font-weight: 800; text-transform: uppercase; color: var(--cream); font-size: var(--fs-3xl); line-height: 1; }
+.stats__head span { font-size: var(--fs-xs); color: var(--muted); }
+/* ---------- news-style cards ---------- */
+.block { padding-top: var(--gap); }
+.news { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--sp-16); }
+.ncard {
+  border-radius: var(--radius-lg); overflow: hidden; background: linear-gradient(180deg, var(--navy), var(--navy-2));
+  display: flex; flex-direction: column; transition: transform .35s var(--ease);
+}
+.ncard:hover { transform: translateY(-4px); }
+.ncard__art { aspect-ratio: 16 / 9; position: relative; overflow: hidden; }
+.ncard__art svg, .ncard__art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ncard__body { padding: var(--sp-20) var(--sp-20) var(--sp-24); }
+.ncard h3 { font-family: var(--body); font-size: var(--fs-lg); font-weight: 600; line-height: 1.3; color: var(--white); margin-bottom: var(--sp-8); }
+.ncard p { font-size: var(--fs-sm); color: var(--muted); line-height: 1.5; }
+.ncard small { display: block; margin-top: var(--sp-14); font-size: var(--fs-xs); color: var(--ink); opacity: .75; }
+.news--compact .ncard__art { aspect-ratio: 16 / 6; }
+.banner--travel { min-height: 520px; }
+/* ---------- footer ---------- */
+.foot:focus { outline: none; }   /* Sprungziel von „Kontakt“: nimmt nur den Fokus auf */
+.foot { padding: var(--gap) var(--sp-16) var(--gap-sm); display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: var(--sp-32); text-align: center; }
+.foot__h { font-family: var(--body); font-weight: 600; font-size: var(--fs-2xl); letter-spacing: -.01em; line-height: 1.1; text-align: center; margin: 0 0 var(--sp-8); }
+.foot__lockup { position: relative; width: min(420px, 78vw); }
+.foot__lockup .lockup__numeral { width: 100%; }
+.foot__lockup .lockup__wordmark { opacity: 1; transform: rotate(-2deg); }
+.foot__cta {
+  display: grid; grid-template-columns: auto 1fr; gap: var(--sp-28); align-items: center; text-align: left;
+  border: 1px solid var(--line); border-radius: var(--radius-pill); padding: var(--sp-20) var(--sp-40); width: min(var(--wrap), 100%);
+  transition: border-color .3s, background .3s;
+}
+.foot__cta:hover { border-color: var(--pink); background: rgba(254, 214, 227, .04); }
+.foot__cta b { display: flex; align-items: center; gap: var(--sp-12); font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: var(--fs-xl); letter-spacing: .02em; color: var(--white); white-space: nowrap; }
+.foot__cta b img { height: 18px; width: auto; }
+.foot__cta span { font-size: var(--fs-sm); color: var(--ink); line-height: 1.45; }
+.foot__social { list-style: none; display: flex; gap: var(--sp-12); }
+.foot__social a { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); transition: border-color .25s, background .25s; }
+.foot__social a:hover { border-color: var(--pink); background: rgba(254, 214, 227, .06); }
+.foot__social svg { width: 17px; height: 17px; fill: var(--ink); }
+.foot__links { list-style: none; display: flex; gap: var(--sp-20); flex-wrap: wrap; justify-content: center; font-size: var(--fs-2xs); color: var(--muted); }
+.foot__links a:hover { color: var(--pink); }
+/* negative Ränder holen Credit und Hinweis näher an die Zeile darüber als der Grid-Abstand */
+.foot__credit { font-size: var(--fs-2xs); color: var(--muted); margin-top: calc(-1 * var(--sp-20)); }
+.foot__premise { margin-top: calc(-1 * var(--sp-28)); max-width: 420px; line-height: 1.5; }
+.rating { display: flex; gap: var(--sp-14); align-items: stretch; text-align: left; max-width: 360px; }
+.rating__box { border: 1px dashed var(--pink); color: var(--pink); border-radius: var(--radius-md); min-width: 64px; display: grid; place-items: center; padding: var(--sp-8) var(--sp-6); }
+.rating__box b { font-family: var(--display); font-weight: 800; font-size: var(--fs-3xl); line-height: 1; }
+.rating__box small { font-size: var(--fs-2xs); font-weight: 700; line-height: 1.15; text-align: center; }
+.rating p { font-size: var(--fs-2xs); color: var(--ink); line-height: 1.45; }
+.rating p span { display: block; margin-top: var(--sp-6); padding-top: var(--sp-6); border-top: 1px solid var(--line); }
+/* ---------- radio / language switcher ----------
+   The radio IS the language switcher: picking a station picks the
+   UI language (and, if the radio is already playing, crossfades to
+   that station's track). Built by i18n.js, styled here. */
+.radio { position: fixed; left: var(--sp-16); bottom: var(--sp-16); z-index: 55; font-family: var(--body); }
+
+/* first-visit-only nudge that this is interactive; dismissed for good on
+   the first click (see i18n.js), never replayed via a localStorage flag */
+/* der Ring liegt fertig da und blendet nur ein und aus (box-shadow wird nicht animiert) */
+.radio--hint .radio__dial::after { content: ""; position: absolute; inset: -1px; border-radius: inherit; pointer-events: none; box-shadow: 0 0 0 7px rgba(254, 214, 227, .22); opacity: 0; animation: radioHint 1.6s ease-in-out 3; }
+@keyframes radioHint { 50% { opacity: 1; } }
+
+.radio__dial {
+  position: relative;
+  display: flex; align-items: center; gap: var(--sp-10);
+  padding: var(--sp-8) var(--sp-16) var(--sp-8) var(--sp-12); border-radius: var(--radius-pill);
+  background: rgba(12, 13, 27, .82); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 244, 204, .18);
+  box-shadow: var(--shadow-2);
+  transition: border-color .25s, transform .12s var(--ease-out);
+}
+.radio.is-playing .radio__dial { border-color: rgba(236, 255, 160, .55); box-shadow: var(--shadow-2), 0 0 0 1px rgba(236, 255, 160, .12); }
+.radio__dial:hover { border-color: rgba(254, 214, 227, .5); }
+
+.radio__eq { display: flex; align-items: flex-end; gap: 2.5px; width: 16px; height: 14px; }
+.radio__eq i { width: 3px; height: 100%; border-radius: var(--radius-xs); background: var(--muted); transform: scaleY(.3); transform-origin: bottom; transition: background .25s; }
+.radio.is-playing .radio__eq i { background: var(--lime); animation: eq 820ms ease-in-out infinite; }
+.radio.is-playing .radio__eq i:nth-child(1) { animation-delay: -.6s; }
+.radio.is-playing .radio__eq i:nth-child(2) { animation-delay: -.2s; }
+.radio.is-playing .radio__eq i:nth-child(3) { animation-delay: -.9s; }
+.radio.is-playing .radio__eq i:nth-child(4) { animation-delay: -.4s; }
+@keyframes eq { 0%, 100% { transform: scaleY(.25); } 50% { transform: scaleY(1); } }
+
+.radio__freq { font-family: var(--display); font-weight: 700; font-size: var(--fs-lg); letter-spacing: .02em; color: var(--cream); }
+.radio__name { font-family: var(--display); font-weight: 600; font-size: var(--fs-2xs); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); border-left: 1px solid rgba(255, 255, 255, .14); padding-left: var(--sp-8); }
+
+.radio__panel {
+  position: absolute; left: 0; bottom: calc(100% + var(--sp-10)); width: 272px;
+  background: var(--bg-2); border: 1px solid rgba(255, 244, 204, .16); border-radius: var(--radius-lg);
+  padding: var(--sp-14); box-shadow: var(--shadow-3);
+  opacity: 0; visibility: hidden; transform: translateY(8px) scale(.97); transform-origin: left bottom;
+  transition: opacity .22s var(--ease), transform .22s var(--ease), visibility 0s linear .22s;
+}
+.radio__panel.is-open { opacity: 1; visibility: visible; transform: none; transition: opacity .22s var(--ease), transform .22s var(--ease); }
+.radio__hint { font-size: var(--fs-2xs); color: var(--muted); margin-bottom: var(--sp-10); padding: 0 2px; }
+
+.radio__stations { list-style: none; display: grid; gap: var(--sp-6); margin-bottom: var(--sp-12); }
+.radio__station {
+  width: 100%; display: flex; align-items: center; gap: var(--sp-10); text-align: left;
+  padding: var(--sp-8) var(--sp-10); border-radius: var(--radius-md); transition: background .2s, transform .12s var(--ease-out);
+}
+.radio__station:hover { background: rgba(255, 255, 255, .06); }
+.radio__station.is-active { background: rgba(236, 255, 160, .1); }
+.radio__station-freq { font-family: var(--display); font-weight: 700; font-size: var(--fs-md); color: var(--cream); width: 40px; flex: none; }
+.radio__station-txt { flex: 1; min-width: 0; }
+.radio__station-txt b { display: block; font-family: var(--display); font-weight: 700; font-size: var(--fs-xs); letter-spacing: .03em; color: var(--white); }
+.radio__station-txt small { display: block; font-size: var(--fs-2xs); color: var(--muted); }
+.radio__onair {
+  flex: none; font-family: var(--display); font-weight: 700; font-size: var(--fs-2xs); letter-spacing: .08em;
+  color: var(--lime); border: 1px solid rgba(236, 255, 160, .5); border-radius: var(--radius-pill); padding: 2px var(--sp-6);
+  visibility: hidden;   /* nicht nur durchsichtig, sonst liest der Screenreader es bei jedem Sender vor */
+}
+.radio__station.is-active .radio__onair { visibility: inherit; }
+
+.radio__transport { display: flex; align-items: center; gap: var(--sp-10); border-top: 1px solid rgba(255, 255, 255, .1); padding-top: var(--sp-12); }
+.radio__play {
+  flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--lime); color: var(--lime-ink); font-size: var(--fs-xs); transition: transform .2s var(--ease);
+}
+.radio__play:hover { transform: scale(1.07); }
+.radio__play:active { transform: scale(.97); }
+/* track is thin by design, but the thumb carries its own explicit size so
+   the draggable/tappable target stays comfortably above 24px regardless */
+.radio__vol { flex: 1; accent-color: var(--pink); height: 4px; cursor: pointer; padding-block: var(--sp-10); }
+.radio__vol::-webkit-slider-thumb { width: 20px; height: 20px; }
+.radio__vol::-moz-range-thumb { width: 20px; height: 20px; border: 0; }
+/* ---------- reveal ---------- */
+/* Nur Sektionsköpfe, Lead-Banner, Rad und Weltkarte blenden ein; jedes andere .reveal steht sofort da.
+   js/core.js setzt .in (auch als Startsignal der Stats-Blöcke). Ohne JavaScript wird nichts versteckt. */
+@media (scripting: enabled) {
+  .reveal:where(.sechead, .banner--lead, .wheel, .wmap) { transition: opacity .5s var(--ease-out), transform .5s var(--ease-out); }
+  .reveal:where(.sechead, .banner--lead, .wheel, .wmap):where(:not(.in)) { opacity: 0; transform: translateY(16px); }
+}
+/* ---------- responsive ---------- */
+@media (min-width: 861px) {
+  .nav__burger { display: none; }
+}
+@media (max-width: 860px) {
+  .nav__links { display: none; }
+  .phead { padding-top: var(--sp-28); }
+  .nav { padding: var(--sp-12) var(--sp-16); }
+  .news { grid-template-columns: 1fr; }
+  .banner { min-height: 540px; align-items: flex-end; }
+  .banner::before, .banner--left::before { background: linear-gradient(180deg, rgba(12, 13, 27, 0) 22%, rgba(12, 13, 27, .9) 68%); }
+  .banner__txt, .banner--left .banner__txt { width: 100%; padding: var(--sp-24); margin: 0; }
+  .banner__media img { object-position: var(--pos-m, var(--pos, 50% 50%)); }
+  .foot__cta { grid-template-columns: 1fr; border-radius: var(--radius); gap: var(--sp-10); padding: var(--sp-20) var(--sp-24); }
+  .radio { left: var(--sp-12); bottom: var(--sp-12); }
+  .radio__name { display: none; }
+  .radio__panel { width: min(272px, calc(100vw - 2 * var(--sp-12))); max-height: calc(100vh - 90px); overflow: auto; }
+  /* the radio dial is fixed bottom-left and stays on screen through the
+     footer too; give the last footer block (.rating) guaranteed clearance
+     above it instead of letting them compete for the same corner */
+  .foot { padding-bottom: 110px; }
+}
+@media (max-width: 700px) {
+  .lockup { width: 94vw; }
+  .lockup__wordmark { left: 3%; top: 30%; width: 60%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; }
+  .lockup, .lockup__wordmark { opacity: 1; transform: none; }
+  .lockup__wordmark { transform: rotate(-2deg); }
+}
+/* 320 px: „Arsenal & Training“ passt sonst nicht in eine Menüzeile */
+@media (max-width: 360px) { .menu a { font-size: min(38px, 13svh); } }
+:root { --sunset-1: #e77fc0; --sunset-2: #f39bb3; --sunset-3: #f7c8a0; --dusk-1: #2a1550; --dusk-2: #6a2a70; --skyline: #0f0a1f; }
+/* ---------- C7: mobile pass (320-480 portrait, landscape phones, tablet check) ----------
+   Touch target token. WCAG 2.5.8 asks 24 px, the goal here is 44 px. */
+:root { --touch: 44px; }
+/* <= 860 px: nav, pills, text links and footer links reach 44 px (were 26/33/21/14 px tall). */
+@media (max-width: 860px) {
+  .nav__mark { display: flex; align-items: center; min-height: var(--touch); }
+  /* burger 32 -> 44 px; the negative margin keeps the three lines where they were */
+  .nav__burger { width: var(--touch); height: var(--touch); margin-right: calc(-1 * var(--sp-6)); }
+  .nav__burger span { left: var(--sp-10); right: var(--sp-10); }
+  .nav__burger span:first-child { top: 15px; }
+  .nav__burger span:last-child { top: 25px; }
+  .pill { min-height: var(--touch); }
+  a.textlink { min-height: var(--touch); }
+  .foot__social a { width: var(--touch); height: var(--touch); }
+  .foot__links a { display: inline-flex; align-items: center; justify-content: center; min-height: var(--touch); min-width: var(--touch); }
+  .radio__dial { min-height: var(--touch); }
+}
+/* touch devices at any width: chips, radio controls, dialog buttons to 44 px (were 41/34/20/38 px) */
+@media (pointer: coarse) {
+  .radio__play { width: var(--touch); height: var(--touch); }
+  .radio__vol { height: var(--touch); padding-block: 0; }
+}
+/* landscape phones (height <= 520 px): the lifeline stops being sticky (gives back 54 px),
+   the hero fits one screen: topstrip 44 px, no 620 px minimum, top-aligned, info row in one line like on desktop, smaller poster, no chevron */
+@media (max-height: 520px) and (min-width: 560px) and (max-width: 860px) {
+  .topstrip { height: 44px; }
+}
+/* ---------- B6: Fotos in Nebenquests, Reise-Banner und Story ----------
+   Foto kommt aus den Daten (img/widths/pos). Ohne Foto bleibt die gezeichnete Szene. */
+.ncard__art { background: var(--navy-2); }
+.ncard__art img { object-position: var(--pos, 50% 50%); }
+/* ---------- C8: Kontrast und Zeilenhöhen ----------
+   Alles hier überschreibt bewusst frühere Regeln (gleiche Spezifität, späterer Platz).
+   Gemessen mit Pixelprobe (Text ausgeblendet, 95. Perzentil der Hintergrundluminanz), siehe README "Kontrast (C8)". */
+:root { --strip-ink: #2e1a38; } /* Topstrip-Text: war #45284f (3,9:1 an den lila Rändern), jetzt >= 5,5:1 */
+/* Banner: Text steht nie direkt auf dem Foto.
+   Mobil bekommt der Textblock einen eigenen Scrim (wächst mit dem Text, kein Layouteffekt),
+   Desktop startet der seitliche Verlauf früher und dichter. */
+@media (max-width: 860px) {
+  .banner__txt { position: relative; }
+  .banner__txt::before {
+    content: ""; position: absolute; z-index: -1; left: 0; right: 0; bottom: 0; top: calc(-1 * var(--sp-56));
+    background: linear-gradient(180deg, rgba(12, 13, 27, 0), rgba(12, 13, 27, .66) var(--sp-56));
+  }
+}
+@media (min-width: 861px) {
+  .banner::before { background: linear-gradient(90deg, rgba(12, 13, 27, 0) 30%, rgba(12, 13, 27, .78) 54%, rgba(12, 13, 27, .86) 76%); }
+  .banner--left::before { background: linear-gradient(270deg, rgba(12, 13, 27, 0) 30%, rgba(12, 13, 27, .78) 54%, rgba(12, 13, 27, .86) 76%); }
+}
+/* Zeilenhöhen: Display mind. 1,05, Fließtext 1,4 bis 1,6 (Umlaut- und Akzentspitzen dürfen nicht anstoßen) */
+.title, .menu a { line-height: 1.05; }
+/* lange Wörter brechen um, statt abgeschnitten zu werden; auf dem Handy mit Trennstrich */
+.title, .banner__company, .banner__win, .pcard__co, .win { overflow-wrap: anywhere; }
+@media (max-width: 430px) { .title, .banner__company, .banner__win, .pcard__co, .win { hyphens: auto; hyphenate-limit-chars: 14 5 5; } }
+.stats__head h3 { line-height: 1.1; }
+.story__h { line-height: 1.12; }
+/* Höhenausgleich Desktop: die ruhigeren Zeilenhöhen (Titel 1,05) lassen die Banner um bis zu 28 px wachsen;
+   28 statt 40 px Innenabstand oben/unten gleicht das aus (Seitenhöhe bei 1440 px bleibt innerhalb 40 px).
+   Der Story-Absatz ist 33 px groß und braucht nur 1,3 (Fließtext-Werte 1,45+ gelten für Text bis 17 px). */
+@media (min-width: 861px) {
+  .banner__txt, .banner--left .banner__txt { padding-top: var(--sp-28); padding-bottom: var(--sp-28); }
+}
+/* ---------- Gemeinsame Breite bis 1600 px: Höhen und Schrift wachsen mit der Breite, damit Bilder nicht zu flachen Streifen werden ---------- */
+@media (min-width: 861px) {
+  .banner--travel { min-height: max(520px, var(--wrap) * .42); }
+  .banner__txt { width: min(560px, 46%); }
+  .banner__desc { max-width: 48ch; font-size: clamp(var(--fs-md), 1.1vw, var(--fs-lg)); }
+  .foot__cta { padding: var(--sp-28) var(--sp-56); gap: var(--sp-56); }
+  .foot__cta b { font-size: var(--fs-3xl); }
+  .foot__cta b img { height: 28px; }
+  .foot__cta > span { font-size: var(--fs-lg); }
+}

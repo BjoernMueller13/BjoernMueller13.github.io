@@ -1,0 +1,89 @@
+/* css/home.css: Startseite: Figurenwahl, Teaser, Story, Fakten.
+   Aus v2.css aufgeteilt (Paket F1). Ladereihenfolge siehe index-v2.html. */
+
+/* ---------- story ---------- */
+.story { padding-top: var(--gap); }
+.story__p {
+  font-family: var(--body); font-weight: 600; font-size: var(--fs-lead); line-height: 1.24;
+  background: var(--sunset-v);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.facts { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--sp-14) var(--sp-28); margin-top: var(--sp-40); }
+.facts li { font-size: var(--fs-md); color: var(--ink); border-top: 1px solid var(--line); padding-top: var(--sp-10); }
+.facts span { display: block; font-family: var(--display); font-weight: 700; font-size: var(--fs-sm); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+
+@media (max-width: 860px) {
+  .facts { grid-template-columns: 1fr 1fr; }
+}
+.story--photo { position: relative; isolation: isolate; margin-top: var(--gap); padding: var(--sp-48) var(--sp-40) var(--sp-40); }
+.story__bg { position: absolute; inset: 0; z-index: -1; border-radius: var(--radius); overflow: hidden; background: var(--bg-2); }
+.story__bg img { width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50% 50%); }
+/* Scrim: Text liegt nie direkt auf dem Foto */
+.story__bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(12, 13, 27, .74), rgba(12, 13, 27, .9)); }
+@media (max-width: 860px) {
+  .story--photo { padding: var(--sp-32) var(--sp-20) var(--sp-24); }
+}
+.story__p { line-height: 1.4; }
+@media (min-width: 861px) {
+  .story__p { line-height: 1.3; }
+}
+
+/* ---------- Missionen: Figurenwahl: sieben Streifen, der gewählte klappt auf ----------
+   Volle gemeinsame Breite (--wrap) und flacher als im Prototyp, damit die Bilder herausgezoomt sind (Wunsch Björn, 2026-12-23).
+   Das Bild ist immer so hoch wie die Karte und 16:9; ein Streifen zeigt den Ausschnitt um --fx (posS in content/missions.js). */
+.home-missions { padding-top: var(--gap); }
+.picker { display: flex; gap: var(--sp-8); height: clamp(440px, 58svh, 500px); }
+.pcard { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; isolation: isolate; border-radius: var(--radius-lg); background: var(--bg-2); transition: flex-grow .42s cubic-bezier(.32, .72, 0, 1); contain: layout paint; }  /* flex-grow: freigegebene Ausnahme (Figurenwahl) */
+.pcard.on { flex-grow: 6.6; }
+.pcard > img { position: absolute; top: 0; left: 50%; height: 100%; width: auto; min-width: 100%; max-width: none; aspect-ratio: 16 / 9; object-fit: cover; transform: translateX(calc(-1 * var(--fx, 50%))); z-index: -2; filter: saturate(.85) brightness(.82); transition: filter .3s, transform .42s cubic-bezier(.32, .72, 0, 1); }   /* weicher Wechsel: freigegebene Ausnahme wie flex-grow */
+.pcard.on > img { filter: none; transform: translateX(-50%); }
+.pcard::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgba(12, 13, 27, .82), rgba(12, 13, 27, 0) 56%); }
+.pcard.on::before { background: linear-gradient(0deg, rgba(12, 13, 27, .94) 8%, rgba(12, 13, 27, .76) 42%, rgba(12, 13, 27, 0) 70%); }
+.pcard__b { position: absolute; inset: 0; width: 100%; z-index: 2; }
+.pcard__b:focus-visible { outline-offset: -4px; box-shadow: inset 0 0 0 7px rgba(12, 13, 27, .9); border-radius: var(--radius-lg); }
+.pcard.on .pcard__b { pointer-events: none; }
+@media (hover: hover) { .pcard:not(.on):hover > img { filter: none; } }
+.pcard__l { position: absolute; left: 50%; bottom: var(--sp-20); writing-mode: vertical-rl; transform: translateX(-50%) rotate(180deg); font-family: var(--display); font-weight: 700; font-size: var(--fs-xl); text-transform: uppercase; color: var(--cream); text-shadow: 0 0 10px rgba(12, 13, 27, .95), 0 0 3px rgba(12, 13, 27, .9); white-space: nowrap; transition: opacity .15s; }
+.pcard.on .pcard__l { opacity: 0; }
+.pcard__d { position: absolute; left: 0; bottom: 0; width: 560px; max-width: calc((var(--wrap) - 6 * var(--sp-8)) * .52); padding: var(--sp-28); display: grid; gap: var(--sp-8); justify-items: start; opacity: 0; visibility: hidden; transition: opacity .12s; }
+.pcard.on .pcard__d { opacity: 1; visibility: visible; transition: opacity .25s ease-out .16s; z-index: 3; }
+.pcard__d .title { font-size: clamp(34px, 3.6vw, 52px); line-height: 1; }
+.pcard__co { font-family: var(--display); font-weight: 700; text-transform: uppercase; color: var(--pink); font-size: var(--fs-sub); line-height: 1.05; }
+.win { font-family: var(--display); font-weight: 800; text-transform: uppercase; color: var(--lime); line-height: 1; text-wrap: balance; }
+.pcard__d .win { font-size: 28px; margin-bottom: var(--sp-6); }
+@media (max-width: 860px) {
+  .picker { height: auto; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(-1 * var(--sp-16)); padding-inline: var(--sp-16); scroll-padding-inline: var(--sp-16); scrollbar-width: none; gap: var(--sp-10); }
+  /* Karte: Bild ganz und unbeschnitten oben, Text darunter */
+  .pcard, .pcard.on { flex: 0 0 86%; scroll-snap-align: start; display: flex; flex-direction: column; }
+  .pcard > img, .pcard.on > img { position: static; flex: none; width: 100%; height: auto; transform: none; filter: none; }
+  .pcard::before, .pcard__l, .pcard__b { display: none; }
+  .pcard__d { position: static; flex: 1; align-content: start; opacity: 1; visibility: visible; width: 100%; max-width: none; padding: var(--sp-20); }
+  .pcard__d .pill { align-self: end; }
+}
+/* 320 px: „IT-Projektmanagement“ passt sonst nicht in die Karte */
+@media (max-width: 360px) { .pcard__d .title { font-size: 28px; } }
+@media (prefers-reduced-motion: reduce) { .pcard { transition: none; } }
+
+/* ---------- Mehr: zwei Teaser, ganze Fläche ist der Link ---------- */
+.teasers { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-16); }
+.teaser { position: relative; overflow: hidden; isolation: isolate; height: max(360px, var(--wrap) * .25); border-radius: var(--radius); background: var(--bg-2); display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: var(--sp-8); padding: var(--sp-28); }
+.teaser img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform .6s var(--ease-out); }
+.teaser::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgba(12, 13, 27, .94) 6%, rgba(12, 13, 27, .66) 42%, rgba(12, 13, 27, 0) 78%); }
+.teaser h3 { font-family: var(--display); font-weight: 800; text-transform: uppercase; color: var(--cream); font-size: var(--fs-5xl); line-height: 1.05; }
+.teaser p { font-size: var(--fs-md); line-height: 1.45; color: var(--white); max-width: 44ch; }
+.teaser__go { font-size: var(--fs-sm); font-weight: 600; color: var(--lime); }
+.teaser__go i { font-style: normal; }
+@media (hover: hover) { .teaser:hover img { transform: scale(1.03); } }
+@media (max-width: 860px) {
+  .teasers { grid-template-columns: 1fr; }
+  .teaser { height: 300px; padding: var(--sp-20); }
+}
+/* Story über die volle Breite: Überschrift links, Text rechts, Fakten darunter; sonst würden die Zeilen zu lang */
+@media (min-width: 1100px) {
+  .story { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); grid-template-rows: auto 1fr auto; column-gap: var(--sp-64); }
+  .story--photo { padding: var(--sp-64) var(--sp-56) var(--sp-56); }
+  .story .eyebrow { grid-column: 1; }
+  .story__h { grid-column: 1; align-self: start; }
+  .story__p { grid-column: 2; grid-row: 1 / span 2; }
+  .facts { grid-column: 1 / -1; }
+}
